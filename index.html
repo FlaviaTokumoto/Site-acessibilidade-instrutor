@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segurança Digital Navegar Seguro</title>
+    <style>
+        /* CSS Reset e Variáveis de Acessibilidade */
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1a202c;
+            --primary-color: #0d5c91;
+            --primary-hover: #083c60;
+            --accent-color: #2b8a3e;
+            --warning-color: #d9480f;
+            --border-color: #cbd5e0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --font-scale: 1;
+        }
+
+        /* Tema de Alto Contraste */
+        body.high-contrast {
+            --bg-color: #000000;
+            --card-bg: #121212;
+            --text-color: #ffffff;
+            --primary-color: #ffff00;
+            --primary-hover: #e6e600;
+            --accent-color: #00ffcc;
+            --warning-color: #ff3333;
+            --border-color: #ffffff;
+            --shadow: 0 0 0 2px #ffffff;
+        }
+
+        /* Estilos Globais Acessíveis */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: calc(18px * var(--font-scale));
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Modificadores de Tamanho de Fonte */
+        body.font-large {
+            --font-scale: 1.25;
+        }
+
+        body.font-xlarge {
+            --font-scale: 1.45;
+        }
+
+        /* Barra de Acessibilidade Fixa no Topo */
+        .accessibility-bar {
+            background-color: #1a252f;
+            color: #ffffff;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .accessibility-bar span {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .accessibility-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-access {
+            background-color: #2c3e50;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            min-height: 44px; /* Tamanho mínimo recomendado para toque */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-access:hover, .btn-access:focus {
+            background-color: #34495e;
+            outline: 3px solid #f39c12;
+        }
+
+        /* Cabeçalho Principal */
+        header {
+            background-color: var(--primary-color);
+            color: var(--high-contrast-text, #ffffff);
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 25px;
+        }
+
+        body.high-contrast header {
+            color: #000000;
+            border-bottom: 4px solid #ffffff;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Layout do Conteúdo */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Menu de Navegação / Categorias */
+        .category-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .nav-card {
+            background-color: var(--card-bg);
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+        }
+
+        .nav-card:hover, .nav-card:focus {
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+            outline: 3px solid var(--primary-color);
+        }
+
+        body.high-contrast .nav-card:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .nav-card span.icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Seções de Conteúdo */
+        .tip-section {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .tip-section h2 {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        body.high-contrast .tip-section h2 {
+            color: var(--primary-color);
+        }
+
+        .tip-card {
+            background-color: rgba(0, 0, 0, 0.02);
+            border-left: 6px solid var(--primary-color);
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        body.high-contrast .tip-card {
+            background-color: #1a1a1a;
+            border-left: 6px solid var(--primary-color);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tip-card.warning {
+            border-left-color: var(--warning-color);
+            background-color: rgba(217, 72, 15, 0.05);
+        }
+
+        body.high-contrast .tip-card.warning {
+            background-color: #2a0000;
+            border-left-color: var(--warning-color);
+        }
+
+        .tip-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .tip-card p {
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        /* Listas Simples */
+        .check-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .check-list li {
+            padding: 10px 0 10px 35px;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .check-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Caixa de Ajuda Rápida e Telefones */
+        .emergency-box {
+            background-color: rgba(13, 92, 145, 0.1);
+            border: 3px dashed var(--primary-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        body.high-contrast .emergency-box {
+            background-color: #121212;
+            border-style: solid;
+        }
+
+        .emergency-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .phone-number {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        body.high-contrast .phone-number {
+            color: #000000;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+            border-top: 2px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        /* Regras para Impressão caso queiram guardar em papel */
+        @media print {
+            .accessibility-bar { display: none; }
+            body { background: white; color: black; font-size: 12pt; }
+            .tip-section { page-break-inside: avoid; border: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Super Superior de Acessibilidade -->
+    <div class="accessibility-bar" role="region" aria-label="Controles de Acessibilidade">
+        <span>Opções de Leitura:</span>
+        <div class="accessibility-controls">
+            <button class="btn-access" onclick="setFontSize('normal')" title="Tamanho de texto normal">Texto A</button>
+            <button class="btn-access" onclick="setFontSize('large')" title="Texto grande">Texto A+</button>
+            <button class="btn-access" onclick="setFontSize('xlarge')" title="Texto muito grande">Texto A++</button>
+            <button class="btn-access" onclick="toggleContrast()" title="Alternar alto contraste">Alto Contraste ☯</button>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Informativo -->
+    <header>
+        <h1>Navegar Seguro 🛡️</h1>
+        <p>Seu guia prático para usar a internet, o celular e o WhatsApp com tranquilidade e sem medo de golpes.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Menu com Links Diretos de Navegação -->
+        <nav class="category-nav" aria-label="Categorias de Dicas">
+            <a href="#whatsapp" class="nav-card">
+                <span class="icon">💬</span>
+                <span>Golpes no WhatsApp</span>
+            </a>
+            <a href="#senhas" class="nav-card">
+                <span class="icon">🔑</span>
+                <span>Senhas Seguras</span>
+            </a>
+            <a href="#bancos" class="nav-card">
+                <span class="icon">🏦</span>
+                <span>Bancos e Pix</span>
+            </a>
+            <a href="#ligacoes" class="nav-card">
+                <span class="icon">📞</span>
+                <span>Ligações Suspeitas</span>
+            </a>
+        </nav>
+
+        <!-- Seção 1: WhatsApp -->
+        <section id="whatsapp" class="tip-section">
+            <h2>💬 Proteção no WhatsApp e Mensagens</h2>
+
+            <div class="tip-card warning">
+                <h3>⚠️ Regra de Ouro: "Parente pedindo dinheiro"</h3>
+                <p>Se um amigo ou familiar te mandar mensagem de um <strong>número novo</strong> pedindo dinheiro, transferência ou Pix urgente:</p>
+                <ul class="check-list">
+                    <li><strong>Não pague imediatamente!</strong></li>
+                    <li>Ligue para o número antigo da pessoa para confirmar.</li>
+                    <li>Faça uma chamada de vídeo para ver o rosto da pessoa.</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <h3>🔒 Código de Confirmação (Nunca envie!)</h3>
+                <p>Se receber um SMS com um código de números, <strong>nunca passe esse código para ninguém</strong>, nem mesmo se disserem que é da empresa do celular, do hospital ou de um sorteio.</p>
+            </div>
+        </section>
+
+        <!-- Seção 2: Senhas -->
+        <section id="senhas" class="tip-section">
+            <h2>🔑 Como Criar Senhas Fáceis de Lembrar</h2>
+
+            <div class="tip-card">
+                <h3>💡 Dica de Ouro para Senhas Fortes</h3>
+                <p>Em vez de usar datas de aniversário ou "123456", invente uma frase curta que só você conhece!</p>
+                <p><strong>Exemplo bom:</strong> <code>MeuGatoBebeLeite22!</code></p>
+                <p>Essa senha é fácil de lembrar para você, mas difícil de ser adivinhada por golpistas.</p>
+            </div>
+
+            <ul class="check-list">
+                <li>Escreva suas senhas em um <strong>caderno em casa</strong> em local seguro (é mais seguro que salvar no celular).</li>
+                <li>Nunca use a mesma senha para o banco e para as redes sociais.</li>
+            </ul>
+        </section>
+
+        <!-- Seção 3: Bancos e Pix -->
+        <section id="bancos" class="tip-section">
+            <h2>🏦 Cuidados com Banco e Cartões</h2>
+
+            <div class="tip-card warning">
+                <h3>🚨 O Banco NUNCA pede isso:</h3>
+                <p>Anotação importante para a sua segurança no dia a dia:</p>
+                <ul class="check-list">
+                    <li>O banco <strong>nunca liga</strong> pedindo sua senha falada ou digitada no telefone.</li>
+                    <li>O banco <strong>nunca manda ninguém ir à sua casa</strong> buscar seu cartão de crédito ou débito.</li>
+                    <li>O banco <strong>nunca pede para você fazer um Pix</strong> para "cancelar uma compra".</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <h3>📱 Cuidados ao usar o Pix</h3>
+                <p>Sempre confira o <strong>Nome da Pessoa</strong> que vai receber o dinheiro na tela do celular antes de digitar a senha e confirmar a transferência.</p>
+            </div>
+        </section>
+
+        <!-- Seção 4: Ligações Suspeitas -->
+        <section id="ligacoes" class="tip-section">
+            <h2>📞 Ligações Estranhas e Falsos Atendentes</h2>
+
+            <div class="tip-card">
+                <h3>🛑 Na dúvida, desligue o telefone!</h3>
+                <p>Se receber uma ligação de alguém dizendo que é do banco, do INSS ou da polícia pedindo dados pessoais:</p>
+                <ol style="margin-left: 25px; margin-top: 10px;">
+                    <li>Desligue a ligação imediatamente na tecla vermelha.</li>
+                    <li>Espere 5 minutos ou use outro telefone para ligar para seu familiar de confiança.</li>
+                    <li>Consulte o número oficial que fica atrás do seu cartão bancário.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Bloco de Ajuda / Telefones Importantes -->
+        <div class="emergency-box">
+            <h3>Precisa de ajuda imediata?</h3>
+            <p>Se você acha que caiu em um golpe, avise sua família e ligue para o seu banco pelo número impresso no verso do cartão.</p>
+            <br>
+            <p><strong>Disque Denúncia / Polícia:</strong></p>
+            <a href="tel:190" class="phone-number">Ligar 190 (Polícia)</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p><strong>Guia de Acessibilidade e Segurança Digital</strong></p>
+        <p>Desenvolvido com foco na simplicidade, leitura clara e proteção para a terceira idade.</p>
+    </footer>
+
+    <!-- Script Simples para Alternar Acessibilidade -->
+    <script>
+        function setFontSize(size) {
+            document.body.classList.remove('font-large', 'font-xlarge');
+            if (size === 'large') {
+                document.body.classList.add('font-large');
+            } else if (size === 'xlarge') {
+                document.body.classList.add('font-xlarge');
+            }
+        }
+
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+    </script>
+</body>
+</html>
